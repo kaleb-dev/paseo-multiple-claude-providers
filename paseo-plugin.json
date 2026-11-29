@@ -1,0 +1,8 @@
+{
+  "id": "claude-accounts",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.4"
+  },
+  "name": "Claude accounts"
+}
