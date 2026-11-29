@@ -2,6 +2,7 @@ import type { PluginHookContext, PluginServerContext } from "@getpaseo/plugin/se
 import { accountsList, accountsSetDefault, accountsUsage } from "./shared/contracts";
 import { launchEnv, planOpen, readAccounts, writeDefault } from "./server/accounts";
 import { accountEmail, accountUsageFor } from "./server/anthropic";
+import { usageSource } from "./server/usage-source";
 
 // @getpaseo/client is not a host module for plugins, so take its type from the hook context.
 type PaseoApi = PluginHookContext["paseo"];
@@ -40,6 +41,7 @@ export default function contribute(server: PluginServerContext) {
     return { default: readAccounts().default };
   });
   server.handle(accountsUsage, usage);
+  server.registerUsageSource(usageSource);
   server.addHook("agent.open.before", async ({ request }, { paseo }) => {
     if (request.provider !== "claude") return request;
     try {
