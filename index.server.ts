@@ -1,8 +1,10 @@
-import type { PaseoApi } from "@getpaseo/client";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PluginHookContext, PluginServerContext } from "@getpaseo/plugin/server";
 import { accountsList, accountsSetDefault, accountsUsage } from "./shared/contracts";
 import { launchEnv, planOpen, readAccounts, writeDefault } from "./server/accounts";
 import { accountEmail, accountUsageFor } from "./server/anthropic";
+
+// @getpaseo/client is not a host module for plugins, so take its type from the hook context.
+type PaseoApi = PluginHookContext["paseo"];
 
 const PARENT_LOOKUP_MS = 3000;
 const SAVE_DELAY_MS = 1000;
